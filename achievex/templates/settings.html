@@ -1,0 +1,30 @@
+{% extends "app_shell.html" %}
+{% block title %}Settings{% endblock %}
+{% block workspace_content %}
+<section class="page-heading">
+  <div><div class="eyebrow"><span class="eyebrow-dot"></span> YOUR ACCOUNT, YOUR WAY</div><h1>Settings</h1><p>Keep your account details current and your sign-in secure.</p></div>
+</section>
+<div class="settings-grid">
+  <section class="content-panel settings-card">
+    <div class="settings-card-heading"><span class="settings-icon purple">◎</span><div><h2>Profile information</h2><p>Update the details linked to your AchieveX account.</p></div></div>
+    <form method="post" class="settings-form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="action" value="profile">
+      <label for="username">Username</label><input id="username" name="username" minlength="3" maxlength="40" value="{{ current_user.username }}" required>
+      <label for="email">Email address</label><input id="email" name="email" type="email" maxlength="254" value="{{ current_user.email }}" required>
+      <button class="button button-primary button-small" type="submit">Save profile <span>↗</span></button>
+    </form>
+  </section>
+  <section class="content-panel settings-card">
+    <div class="settings-card-heading"><span class="settings-icon blue">◈</span><div><h2>Change password</h2><p>Choose a password with at least 10 characters.</p></div></div>
+    <form method="post" class="settings-form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="action" value="password">
+      <label for="current_password">Current password</label><input id="current_password" name="current_password" type="password" autocomplete="current-password" required>
+      <label for="new_password">New password</label><input id="new_password" name="new_password" type="password" minlength="10" maxlength="128" autocomplete="new-password" required>
+      <button class="button button-primary button-small" type="submit">Update password <span>↗</span></button>
+    </form>
+  </section>
+  <section class="content-panel settings-security">
+    <span class="security-seal">◈</span><div><strong>Your achievements stay yours.</strong><p>Your collection is tied to your account. Other signed-in users cannot access your records or original certificate files.</p></div>
+  </section>
+</div>
+{% endblock %}

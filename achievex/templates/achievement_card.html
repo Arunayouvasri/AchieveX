@@ -1,0 +1,16 @@
+<article class="achievement-card">
+  <a class="achievement-card-art {{ item.category|lower|replace(' ', '-') }}" href="{{ url_for('achievement_detail', achievement_id=item.id) }}" aria-label="View {{ item.title }}">
+    {% if item.file_format == "pdf" %}
+      <span class="art-file-type">PDF</span><span class="art-certificate-icon">▤</span><span class="art-lines"></span>
+    {% else %}
+      <span class="art-file-type">{{ item.file_format|upper }}</span><span class="art-certificate-icon">✧</span><span class="art-lines"></span>
+    {% endif %}
+    <span class="art-open">↗</span>
+  </a>
+  <div class="achievement-card-body">
+    <div class="card-category-row"><span class="category-pill category-{{ item.category|lower|replace(' ', '-') }}">{{ item.category }}</span><span class="card-date">{{ item.issue_date.strftime("%b %Y") if item.issue_date else "Date not set" }}</span></div>
+    <a class="achievement-title" href="{{ url_for('achievement_detail', achievement_id=item.id) }}">{{ item.title }}</a>
+    <p class="achievement-organization">{{ item.organization or "Organization not added" }}</p>
+    {% if item.skills %}<div class="skill-chips">{% for skill in item.skills[:3] %}<span>{{ skill }}</span>{% endfor %}{% if item.skills|length > 3 %}<span>+{{ item.skills|length - 3 }}</span>{% endif %}</div>{% endif %}
+  </div>
+</article>

@@ -1,0 +1,28 @@
+{% extends "app_shell.html" %}
+{% block title %}Upload certificate{% endblock %}
+{% block workspace_content %}
+<section class="page-heading">
+  <div><div class="eyebrow"><span class="eyebrow-dot"></span> ADD A NEW MILESTONE</div><h1>Upload a certificate</h1><p>Keep the original safe and let’s make its details easier to find.</p></div>
+  <a class="text-link" href="{{ url_for('achievements') }}">← Back to achievements</a>
+</section>
+<div class="upload-layout">
+  <section class="content-panel upload-panel">
+    <form method="post" enctype="multipart/form-data" action="{{ url_for('upload') }}" id="upload-form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label class="dropzone" for="certificate-file">
+        <input id="certificate-file" name="certificate" type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" required>
+        <span class="upload-cloud">⇧</span><strong>Choose a certificate to upload</strong><span>or drag and drop it here</span><small>PDF, JPG or PNG · Maximum 16 MB</small>
+        <span class="selected-file" id="selected-file" aria-live="polite"></span>
+      </label>
+      <div class="upload-actions"><button class="button button-primary" type="submit" id="upload-submit">Upload and review <span>↗</span></button><span>We’ll help pre-fill the details for you to check.</span></div>
+    </form>
+  </section>
+  <aside class="upload-info">
+    <div class="info-lock">◈</div><h2>Your original stays private.</h2><p>Certificate files are stored in secured cloud storage. Only your signed-in account can access its own achievements.</p>
+    <div class="upload-info-divider"></div><span class="eyebrow">WHAT HAPPENS NEXT</span>
+    <div class="upload-next"><span>01</span><p><strong>Secure upload</strong><small>Your original file is saved safely.</small></p></div>
+    <div class="upload-next"><span>02</span><p><strong>Helpful text extraction</strong><small>Details are suggested where possible.</small></p></div>
+    <div class="upload-next"><span>03</span><p><strong>You review and confirm</strong><small>Nothing is saved until you approve it.</small></p></div>
+  </aside>
+</div>
+{% endblock %}

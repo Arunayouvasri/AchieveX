@@ -1,0 +1,28 @@
+{% extends "app_shell.html" %}
+{% block title %}My achievements{% endblock %}
+{% block workspace_content %}
+<section class="page-heading">
+  <div><div class="eyebrow"><span class="eyebrow-dot"></span> YOUR PERSONAL COLLECTION</div><h1>My achievements</h1><p>Every certificate, course and experience you’ve collected.</p></div>
+  <a class="button button-primary" href="{{ url_for('upload') }}">＋ Add achievement</a>
+</section>
+<section class="collection-toolbar" id="search">
+  <form class="search-form" method="get" action="{{ url_for('achievements') }}">
+    <label class="search-input-wrap"><span>⌕</span><input type="search" name="q" value="{{ term }}" placeholder="Search title, organization, skill or category..." aria-label="Search achievements"></label>
+    <select name="category" aria-label="Filter by category"><option value="">All categories</option>{% for category in categories %}<option value="{{ category }}" {% if selected_category == category %}selected{% endif %}>{{ category }}</option>{% endfor %}</select>
+    <select name="year" aria-label="Filter by year"><option value="">Any year</option>{% for year in years %}<option value="{{ year|int }}" {% if selected_year == year|string %}selected{% endif %}>{{ year|int }}</option>{% endfor %}</select>
+    <select name="organization" aria-label="Filter by organization"><option value="">Any organization</option>{% for organization in organizations %}<option value="{{ organization }}" {% if selected_organization == organization %}selected{% endif %}>{{ organization }}</option>{% endfor %}</select>
+    <button class="button button-primary button-small" type="submit">Search</button>
+    {% if term or selected_category or selected_year or selected_organization %}<a class="clear-filters" href="{{ url_for('achievements') }}">Clear</a>{% endif %}
+  </form>
+</section>
+<div class="collection-summary"><span><strong>{{ items|length }}</strong> {{ "achievement" if items|length == 1 else "achievements" }}{% if term %} matching “{{ term }}”{% endif %}</span><span>Private to your account <b>◈</b></span></div>
+{% if items %}
+  <section class="achievement-grid">{% for item in items %}{% include "achievement_card.html" %}{% endfor %}</section>
+{% else %}
+  <section class="collection-empty">
+    <div class="empty-art">⌕</div>
+    {% if term or selected_category or selected_year or selected_organization %}<h2>No matches just yet</h2><p>Try a different search or clear a filter. Your achievements are still right where you left them.</p><a class="button button-outline" href="{{ url_for('achievements') }}">Clear filters</a>
+    {% else %}<h2>Your collection starts with one</h2><p>Upload a PDF or image certificate and we’ll help you get the details organized.</p><a class="button button-primary" href="{{ url_for('upload') }}">Upload certificate <span>↗</span></a>{% endif %}
+  </section>
+{% endif %}
+{% endblock %}

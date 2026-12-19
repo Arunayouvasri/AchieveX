@@ -1,0 +1,35 @@
+{% extends "app_shell.html" %}
+{% block title %}Review certificate details{% endblock %}
+{% block workspace_content %}
+<section class="page-heading">
+  <div><div class="eyebrow"><span class="eyebrow-dot"></span> ONE LAST LOOK</div><h1>Review your details</h1><p>{{ pending.ocr_status }} Suggested fields can be changed before saving.</p></div>
+  <span class="secure-badge">◈ Secure upload</span>
+</section>
+<div class="review-layout">
+  <section class="content-panel review-form-panel">
+    <div class="review-file"><span class="file-icon">{{ "PDF" if pending.file_format == "pdf" else pending.file_format|upper }}</span><span><strong>{{ pending.filename }}</strong><small>Uploaded securely to your collection</small></span><span class="review-file-check">✓</span></div>
+    <form method="post" action="{{ url_for('confirm_upload') }}" class="details-form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      {% set data = pending.metadata %}
+      <div class="form-grid">
+        <div class="form-field full-field"><label for="title">Certificate title <span>*</span></label><input id="title" name="title" maxlength="160" value="{{ request.form.get('title', data.title) }}" required></div>
+        <div class="form-field"><label for="student_name">Student name</label><input id="student_name" name="student_name" maxlength="120" value="{{ request.form.get('student_name', data.student_name) }}" placeholder="Name on the certificate"></div>
+        <div class="form-field"><label for="organization">Organization</label><input id="organization" name="organization" maxlength="160" value="{{ request.form.get('organization', data.organization) }}" placeholder="Issuing organization"></div>
+        <div class="form-field"><label for="issue_date">Issue date</label><input id="issue_date" name="issue_date" type="date" value="{{ request.form.get('issue_date', data.issue_date) }}"></div>
+        <div class="form-field"><label for="category">Category</label><select id="category" name="category">{% for category in categories %}<option value="{{ category }}" {% if request.form.get('category', data.category) == category %}selected{% endif %}>{{ category }}</option>{% endfor %}</select></div>
+        <div class="form-field"><label for="certificate_id">Certificate ID</label><input id="certificate_id" name="certificate_id" maxlength="100" value="{{ request.form.get('certificate_id', data.certificate_id) }}" placeholder="If available"></div>
+        <div class="form-field"><label for="verification_url">Verification link</label><input id="verification_url" name="verification_url" type="url" maxlength="500" value="{{ request.form.get('verification_url', '') }}" placeholder="https://..."></div>
+        <div class="form-field full-field"><label for="skills">Skills and keywords</label><input id="skills" name="skills" maxlength="400" value="{{ request.form.get('skills', data.skills|join(', ')) }}" placeholder="Python, teamwork, cloud"><small class="field-help">Separate tags with commas. Add up to 12 skills.</small></div>
+      </div>
+      <div class="review-actions"><button class="button button-primary" type="submit">Save achievement <span>↗</span></button><a class="button button-outline" href="{{ url_for('dashboard') }}">Come back later</a></div>
+    </form>
+    <form method="post" action="{{ url_for('discard_upload') }}" class="discard-form"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button type="submit" class="text-link danger-link">Discard this upload</button></form>
+  </section>
+  <aside class="content-panel preview-panel">
+    <div class="panel-heading"><div><span class="eyebrow">ORIGINAL FILE</span><h2>Certificate preview</h2></div><span class="preview-shield">◈</span></div>
+    {% if pending.file_format == "pdf" %}<iframe class="certificate-preview-frame" src="{{ url_for('pending_upload_preview') }}" title="Certificate preview"></iframe>
+    {% else %}<img class="certificate-preview-image" src="{{ url_for('pending_upload_preview') }}" alt="Uploaded certificate preview">{% endif %}
+    <p class="preview-secure-note"><span>◈</span> Only you can access this file.</p>
+  </aside>
+</div>
+{% endblock %}

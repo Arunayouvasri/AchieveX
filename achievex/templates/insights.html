@@ -1,0 +1,24 @@
+{% extends "app_shell.html" %}
+{% block title %}Insights{% endblock %}
+{% block workspace_content %}
+<section class="page-heading">
+  <div><div class="eyebrow"><span class="eyebrow-dot"></span> YOUR JOURNEY AT A GLANCE</div><h1>Insights</h1><p>See how your collection is taking shape—based only on achievements you’ve added.</p></div>
+  <a class="button button-primary" href="{{ url_for('upload') }}">＋ Add achievement</a>
+</section>
+{% if total %}
+<section class="insights-overview">
+  <article class="insight-highlight"><span class="stat-icon purple">✧</span><span class="eyebrow">YOUR COLLECTION</span><strong>{{ total }}</strong><p>{{ "achievement" if total == 1 else "achievements" }} saved in your space</p></article>
+  <article class="content-panel insight-chart"><div class="panel-heading"><div><span class="eyebrow">HOW YOUR WINS ADD UP</span><h2>By category</h2></div><span class="chart-total">{{ total }} total</span></div>
+    {% if category_rows %}<div class="bar-list">{% for category, count in category_rows %}<div class="bar-row"><div><span>{{ category }}</span><strong>{{ count }}</strong></div><div class="bar-track"><span class="bar-fill bar-{{ category|lower|replace(' ', '-') }}" style="width: {{ ((count / category_rows[0][1]) * 100)|round|int }}%"></span></div></div>{% endfor %}</div>{% else %}<p class="muted-copy">Add categories to see your breakdown.</p>{% endif %}
+  </article>
+  <article class="content-panel insight-chart year-chart"><div class="panel-heading"><div><span class="eyebrow">MILESTONES THROUGH TIME</span><h2>By issue year</h2></div></div>
+    {% if year_rows %}<div class="year-list">{% for year, count in year_rows %}<div class="year-row"><span>{{ year|int }}</span><span class="year-meter"><i style="width: {{ ((count / max_year_count) * 100)|round|int }}%"></i></span><strong>{{ count }}</strong></div>{% endfor %}</div>{% else %}<p class="muted-copy">Add issue dates to see your timeline.</p>{% endif %}
+  </article>
+  <article class="content-panel skills-panel"><div class="panel-heading"><div><span class="eyebrow">WHAT YOU’RE BUILDING</span><h2>Skills in your collection</h2></div></div>
+    {% if top_skills %}<div class="skill-insight-list">{% for skill, count in top_skills %}<span class="skill-insight-chip">{{ skill }} <b>{{ count }}</b></span>{% endfor %}</div>{% else %}<p class="muted-copy">Add skill tags to your achievements to see them here.</p>{% endif %}
+  </article>
+</section>
+{% else %}
+<section class="collection-empty insights-empty"><div class="empty-art">◷</div><h2>Your progress will show up here</h2><p>Add your first achievement and Insights will help you see how your experience is growing over time.</p><a class="button button-primary" href="{{ url_for('upload') }}">Upload your first certificate <span>↗</span></a></section>
+{% endif %}
+{% endblock %}

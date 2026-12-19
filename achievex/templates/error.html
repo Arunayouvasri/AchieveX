@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}{{ code }} · Something went wrong{% endblock %}
+{% block body_class %}marketing-page{% endblock %}
+{% block content %}
+<main class="error-page section-wrap">
+  <a class="brand" href="{{ url_for('home') }}"><span class="brand-mark">A<span>×</span></span><span>achieve<span class="brand-x">x</span></span></a>
+  <span class="error-code">{{ code }}</span>
+  <h1>Let’s get you back on track.</h1>
+  <p>{{ message }}</p>
+  <a class="button button-primary" href="{{ url_for('dashboard') if current_user.is_authenticated else url_for('home') }}">Back to AchieveX <span>↗</span></a>
+</main>
+{% endblock %}

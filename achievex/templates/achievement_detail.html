@@ -1,0 +1,28 @@
+{% extends "app_shell.html" %}
+{% block title %}{{ item.title }}{% endblock %}
+{% block workspace_content %}
+<div class="detail-back-row"><a class="text-link" href="{{ url_for('achievements') }}">← My achievements</a><span class="secure-badge">◈ Private to you</span></div>
+<section class="detail-layout">
+  <div class="content-panel detail-preview-panel">
+    <div class="panel-heading"><div><span class="eyebrow">YOUR ORIGINAL CERTIFICATE</span><h2>Certificate preview</h2></div><span class="preview-shield">◈</span></div>
+    {% if item.file_format == "pdf" %}<iframe class="certificate-preview-frame detail-frame" src="{{ url_for('achievement_file', achievement_id=item.id) }}" title="{{ item.title }} certificate"></iframe>
+    {% else %}<img class="certificate-preview-image detail-image" src="{{ url_for('achievement_file', achievement_id=item.id) }}" alt="{{ item.title }} certificate">{% endif %}
+    <div class="preview-action-row"><a class="button button-outline button-small" href="{{ url_for('achievement_file', achievement_id=item.id) }}" target="_blank" rel="noopener">View original ↗</a><a class="button button-outline button-small" href="{{ url_for('achievement_file', achievement_id=item.id, download=1) }}">Download ↓</a></div>
+  </div>
+  <aside class="content-panel detail-info-panel">
+    <div class="detail-title-row"><span class="category-pill category-{{ item.category|lower|replace(' ', '-') }}">{{ item.category }}</span><a class="icon-button detail-edit-icon" href="{{ url_for('edit_achievement', achievement_id=item.id) }}" aria-label="Edit achievement">✎</a></div>
+    <h1>{{ item.title }}</h1><p class="detail-organization">{{ item.organization or "Organization not added" }}</p>
+    <div class="detail-divider"></div>
+    <dl class="detail-fields">
+      <div><dt>Issue date</dt><dd>{{ item.issue_date.strftime("%B %d, %Y") if item.issue_date else "Not added" }}</dd></div>
+      <div><dt>Student name</dt><dd>{{ item.student_name or "Not added" }}</dd></div>
+      <div><dt>Certificate ID</dt><dd>{{ item.certificate_id or "Not available" }}</dd></div>
+      <div><dt>Original file</dt><dd>{{ item.original_filename }}</dd></div>
+      {% if item.verification_url %}<div><dt>Verification</dt><dd><a href="{{ item.verification_url }}" target="_blank" rel="noopener noreferrer">Open verification link ↗</a></dd></div>{% endif %}
+    </dl>
+    <div class="detail-divider"></div>
+    <div class="detail-skills"><h3>Skills & keywords</h3>{% if item.skills %}<div class="skill-chips">{% for skill in item.skills %}<span>{{ skill }}</span>{% endfor %}</div>{% else %}<p>No skills added yet.</p>{% endif %}</div>
+    <div class="detail-bottom-actions"><a class="button button-primary button-small" href="{{ url_for('edit_achievement', achievement_id=item.id) }}">Edit details <span>↗</span></a><form method="post" action="{{ url_for('delete_achievement', achievement_id=item.id) }}" data-confirm="Delete this achievement and its original file? This cannot be undone."><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="button button-danger button-small" type="submit">Delete</button></form></div>
+  </aside>
+</section>
+{% endblock %}
